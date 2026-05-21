@@ -1,0 +1,24 @@
+#!/bin/bash
+
+CURRENT_TIME=$(date +%H:%M)
+
+START_TIME="23:30"
+STOP_TIME="23:35"
+
+CONTAINER_ID=$(docker ps -aq --filter ancestor=nginx)
+
+echo "Current time: $CURRENT_TIME"
+
+if [ "$CURRENT_TIME" = "$START_TIME" ]; then
+    echo "Starting nginx..."
+
+    docker start $CONTAINER_ID
+
+elif [ "$CURRENT_TIME" = "$STOP_TIME" ]; then
+    echo "Stopping nginx..."
+
+    docker stop $CONTAINER_ID
+
+else
+    echo "No action needed"
+fi
